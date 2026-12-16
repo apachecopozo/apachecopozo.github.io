@@ -4,259 +4,169 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research | Adrian Pacheco-Pozo</title>
-  <meta name="description" content="Research lines of Adrian Pacheco-Pozo.">
-  <!-- COPY HERE the exact <link rel="stylesheet" ...> lines from articles.html -->
-  <style>
-    .rl-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin: 2rem 0;
-    }
-    .rl-grid.is-open { grid-template-columns: 1fr; }
-
-    .rl {
-      border: 1px solid rgba(127, 127, 127, 0.35);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .rl:not(.active):hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    }
-    .rl[hidden] { display: none; }
-
-    .rl-head {
-      all: unset;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100%;
-      padding: 1.5rem;
-      cursor: pointer;
-      font: inherit;
-      color: inherit;
-    }
-    .rl:not(.active) .rl-head { aspect-ratio: 1 / 1; }
-    .rl-head:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-
-    .rl-num { font-size: 2.5rem; font-weight: 700; opacity: 0.25; line-height: 1; }
-    .rl-head h2 { margin: 0.75rem 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
-    .rl-keywords { margin: 0; font-size: 0.85em; opacity: 0.7; }
-    .rl-more { margin-top: 1rem; font-size: 0.9em; font-weight: 600; }
-    .rl.active .rl-more { display: none; }
-
-    .rl-body { padding: 0 1.5rem 1.5rem; }
-    .rl-body ul { font-size: 0.95em; padding-left: 1.2rem; }
-    .rl-body li { margin-bottom: 0.4rem; }
-
-    .rl.active { animation: rl-in 0.35s ease; }
-    @keyframes rl-in {
-      from { opacity: 0; transform: scale(0.97); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-
-    .rl-back {
-      all: unset;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 600;
-      margin-top: 1rem;
-    }
-    .rl-back[hidden] { display: none; }
-    .rl-back:hover { text-decoration: underline; }
-
-    @media (max-width: 640px) {
-      .rl-grid { grid-template-columns: 1fr; }
-      .rl:not(.active) .rl-head { aspect-ratio: auto; min-height: 200px; }
-    }
-  </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Research lines of Adrian Pacheco-Pozo: anomalous diffusion, stochastic processes and biophysics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- COPY HERE the exact <header>/<nav> block from articles.html, adding the Research link -->
-  <header>
-    <a href="https://apachecopozo.github.io/">Adrian Pacheco-Pozo</a>
-    <nav>
-      <a href="https://apachecopozo.github.io/">Home</a>
-      <a href="https://apachecopozo.github.io/research.html">Research</a>
-      <a href="https://apachecopozo.github.io/articles.html">Publications</a>
-    </nav>
-  </header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="site-name" href="/">Adrian Pacheco-Pozo</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="research.html" class="active">Research</a>
+        <a href="articles.html">Publications</a>
+      </nav>
+    </div>
+  </div>
 
   <main>
-    <h1>Research</h1>
-    <p>
-      My work sits at the interface of statistical physics, stochastic processes and biophysics.
-      I develop theoretical models of anomalous and heterogeneous diffusion, build statistical
-      tools to analyze single-particle trajectories, and apply them to biological systems such
-      as intracellular transport and sperm motility. A full list of papers is on the
-      <a href="articles.html">Publications</a> page.
-    </p>
+    <h1 class="page-title">Research</h1>
+    <p class="subtitle">From statistical physics to living systems. Click on a research line to read more.</p>
 
-    <button class="rl-back" type="button" hidden>&larr; All research lines</button>
+    <div class="rl-wrap">
+      <button class="rl-back" type="button" hidden>&larr; All research lines</button>
 
-    <div class="rl-grid">
+      <div class="rl-grid">
 
-      <article class="rl" id="heterogeneous-diffusion">
-        <button class="rl-head" type="button" aria-expanded="false">
-          <div>
-            <span class="rl-num">01</span>
-            <h2>Heterogeneous and Brownian yet non-Gaussian diffusion</h2>
-            <p class="rl-keywords">Disordered media · random walks · percolation · large deviations · ergodicity</p>
+        <!-- 01 -->
+        <article class="rl" id="heterogeneous-diffusion">
+          <button class="rl-head" type="button" aria-expanded="false">
+            <span>
+              <span class="rl-num">01</span>
+              <span class="rl-title">Heterogeneous and Brownian yet non-Gaussian diffusion</span>
+              <span class="rl-keywords">Disordered media · random walks · percolation · large deviations · ergodicity</span>
+            </span>
+            <span class="rl-more">Read more &rarr;</span>
+          </button>
+          <div class="rl-body">
+            <p>Many systems, from porous materials to the cell interior, show diffusion whose mean squared displacement grows linearly in time while the displacement distribution is far from Gaussian. I study how spatial and temporal heterogeneity of the medium produces this behavior, how the distributions eventually converge to a Gaussian, and what large deviations and ergodicity properties emerge in random walks on disordered structures such as critical percolation clusters and correlated diffusivity landscapes.</p>
+            <h3>Key publications</h3>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-title">Random walks in correlated diffusivity landscapes</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and I. M. Sokolov</div>
+                <div class="pub-venue"><em>European Physical Journal B</em> 96, 152 (2023)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1140/epjb/s10051-023-00621-z">DOI (Open Access)</a><a href="https://www.epj.org/epjb-news/2723-epjb-highlight-investigating-the-role-of-random-walks-in-particle-diffusion" class="tag">Highlighted article</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Universal fluctuations and ergodicity of generalized diffusivity on critical percolation clusters</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and I. M. Sokolov</div>
+                <div class="pub-venue"><em>Journal of Physics A: Mathematical and Theoretical</em> 55(34), 345001 (2022)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1088/1751-8121/ac818f">DOI (Open Access)</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Convergence to a Gaussian by narrowing of central peak in Brownian yet non-Gaussian diffusion in disordered environments</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and I. M. Sokolov</div>
+                <div class="pub-venue"><em>Physical Review Letters</em> 127, 120601 (2021)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1103/PhysRevLett.127.120601">DOI</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Large deviations in Continuous Time Random Walks</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and I. M. Sokolov</div>
+                <div class="pub-venue"><em>Physical Review E</em> 103, 042116 (2021)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1103/PhysRevE.103.042116">DOI</a></div>
+              </li>
+            </ul>
           </div>
-          <span class="rl-more">Read more &rarr;</span>
-        </button>
-        <div class="rl-body">
-          <p>
-            Many systems, from porous materials to the cell interior, show diffusion whose mean squared
-            displacement grows linearly in time while the displacement distribution is far from Gaussian.
-            I study how spatial and temporal heterogeneity of the medium produces this behavior, how the
-            distributions eventually converge to a Gaussian, and what large deviations and ergodicity
-            properties emerge in random walks on disordered structures such as critical percolation clusters
-            and correlated diffusivity landscapes.
-          </p>
-          <ul>
-            <li>Convergence to a Gaussian by narrowing of central peak in Brownian yet non-Gaussian diffusion in disordered environments, <em>Phys. Rev. Lett.</em> 127, 120601 (2021)</li>
-            <li>Large deviations in continuous time random walks, <em>Phys. Rev. E</em> 103, 042116 (2021)</li>
-            <li>Universal fluctuations and ergodicity of generalized diffusivity on critical percolation clusters, <em>J. Phys. A</em> 55, 345001 (2022)</li>
-            <li>Random walks in correlated diffusivity landscapes, <em>Eur. Phys. J. B</em> 96, 152 (2023)</li>
-          </ul>
-        </div>
-      </article>
+        </article>
 
-      <article class="rl" id="interpretation">
-        <button class="rl-head" type="button" aria-expanded="false">
-          <div>
-            <span class="rl-num">02</span>
-            <h2>Stochastic dynamics in heterogeneous landscapes: the interpretation problem</h2>
-            <p class="rl-keywords">Langevin equation · Itô · Stratonovich · Hänggi-Klimontovich</p>
+        <!-- 02 -->
+        <article class="rl" id="interpretation">
+          <button class="rl-head" type="button" aria-expanded="false">
+            <span>
+              <span class="rl-num">02</span>
+              <span class="rl-title">Stochastic dynamics in heterogeneous landscapes: the interpretation problem</span>
+              <span class="rl-keywords">Langevin equation · Itô · Stratonovich · Hänggi-Klimontovich</span>
+            </span>
+            <span class="rl-more">Read more &rarr;</span>
+          </button>
+          <div class="rl-body">
+            <p>When the diffusivity depends on position, the Langevin equation is ill-defined until one chooses a stochastic interpretation, and different choices predict different physics. I work on how to determine the appropriate interpretation for a given system and how this choice shapes observable quantities, including steady states in confining potentials.</p>
+            <h3>Key publications</h3>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-title">Heterogeneous diffusion in an harmonic potential: the role of the interpretation</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span>, I. M. Sokolov, R. Metzler, and D. Krapf</div>
+                <div class="pub-venue"><em>New Journal of Physics</em> 27(6), 064602 (2025)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1088/1367-2630/addf72">DOI (Open Access)</a><a href="https://arxiv.org/abs/2505.13363">arXiv</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Langevin Equation in Heterogeneous Landscapes: How to Choose the Interpretation</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span>, M. Balcerek, A. Wyłomańska, K. Burnecki, I. M. Sokolov, and D. Krapf</div>
+                <div class="pub-venue"><em>Physical Review Letters</em> 133, 067102 (2024)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1103/PhysRevLett.133.067102">DOI</a><a href="https://arxiv.org/abs/2403.11928">arXiv</a><span class="tag">Editors' Suggestion</span></div>
+              </li>
+            </ul>
           </div>
-          <span class="rl-more">Read more &rarr;</span>
-        </button>
-        <div class="rl-body">
-          <p>
-            When the diffusivity depends on position, the Langevin equation is ill-defined until one
-            chooses a stochastic interpretation, and different choices predict different physics.
-            I work on how to determine the appropriate interpretation for a given system and how this
-            choice shapes observable quantities, including steady states in confining potentials.
-          </p>
-          <ul>
-            <li>Langevin equation in heterogeneous landscapes: how to choose the interpretation, <em>Phys. Rev. Lett.</em> 133, 067102 (2024), Editors' Suggestion</li>
-            <li>Heterogeneous diffusion in an harmonic potential: the role of the interpretation, <em>New J. Phys.</em> 27, 064602 (2025)</li>
-          </ul>
-        </div>
-      </article>
+        </article>
 
-      <article class="rl" id="fbm">
-        <button class="rl-head" type="button" aria-expanded="false">
-          <div>
-            <span class="rl-num">03</span>
-            <h2>Fractional Brownian motion and its extensions</h2>
-            <p class="rl-keywords">Long-range correlations · fluctuating diffusivity · Gaussianity tests · spectral analysis</p>
+        <!-- 03 -->
+        <article class="rl" id="fbm">
+          <button class="rl-head" type="button" aria-expanded="false">
+            <span>
+              <span class="rl-num">03</span>
+              <span class="rl-title">Fractional Brownian motion and its extensions</span>
+              <span class="rl-keywords">Long-range correlations · fluctuating diffusivity · Gaussianity tests · spectral analysis</span>
+            </span>
+            <span class="rl-more">Read more &rarr;</span>
+          </button>
+          <div class="rl-body">
+            <p>Fractional Brownian motion is a central model for anomalous diffusion with memory. I extend it to include fluctuating diffusivities and heterogeneity, develop statistical methods to test whether experimental data are compatible with Gaussian models, and analyze two-dimensional processes in both the time and frequency domains.</p>
+            <h3>Key publications</h3>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-title">Two-dimensional fractional Brownian motion: Analysis in time and frequency domains</div>
+                <div class="pub-authors">M. Balcerek, <span class="me">A. Pacheco-Pozo</span>, A. Wyłomańska, K. Burnecki, and D. Krapf</div>
+                <div class="pub-venue"><em>Journal of Physics A: Mathematical and Theoretical</em> 59(15), 155202 (2026)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1088/1751-8121/ae59d1">DOI</a><a href="https://arxiv.org/abs/2509.07537">arXiv</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Evaluating Gaussianity of heterogeneous fractional Brownian motion</div>
+                <div class="pub-authors">M. Balcerek*, <span class="me">A. Pacheco-Pozo*</span>, A. Wyłomańska, and D. Krapf</div>
+                <div class="pub-venue"><em>Journal of Physics A: Mathematical and Theoretical</em> 58(17), 175001 (2025)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1088/1751-8121/adc9e5">DOI (Open Access)</a><a href="https://arxiv.org/abs/2501.10472">arXiv</a><span class="note">*Equal contribution</span></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Fractional Brownian motion with fluctuating diffusivities</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and D. Krapf</div>
+                <div class="pub-venue"><em>Physical Review E</em> 110, 014105 (2024)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1103/PhysRevE.110.014105">DOI</a><a href="https://arxiv.org/abs/2405.03836">arXiv</a></div>
+              </li>
+            </ul>
           </div>
-          <span class="rl-more">Read more &rarr;</span>
-        </button>
-        <div class="rl-body">
-          <p>
-            Fractional Brownian motion is a central model for anomalous diffusion with memory. I extend it
-            to include fluctuating diffusivities and heterogeneity, develop statistical methods to test
-            whether experimental data are compatible with Gaussian models, and analyze two-dimensional
-            processes in both the time and frequency domains.
-          </p>
-          <ul>
-            <li>Fractional Brownian motion with fluctuating diffusivities, <em>Phys. Rev. E</em> 110, 014105 (2024)</li>
-            <li>Evaluating Gaussianity of heterogeneous fractional Brownian motion, <em>J. Phys. A</em> 58, 175001 (2025)</li>
-            <li>Two-dimensional fractional Brownian motion: analysis in time and frequency domains, <em>J. Phys. A</em> 59, 155202 (2026)</li>
-          </ul>
-        </div>
-      </article>
+        </article>
 
-      <article class="rl" id="biophysics">
-        <button class="rl-head" type="button" aria-expanded="false">
-          <div>
-            <span class="rl-num">04</span>
-            <h2>Trajectory analysis and biophysics</h2>
-            <p class="rl-keywords">Single-particle tracking · intracellular transport · active matter · sperm motility · deep learning</p>
-          </div>
-          <span class="rl-more">Read more &rarr;</span>
-        </button>
-        <div class="rl-body">
-          <p>
-            I apply these theoretical tools to living systems. Turning angle analysis of two-dimensional
-            trajectories lets us detect dependencies and hidden anisotropies in intracellular transport.
-            In collaboration with experimental groups, I model sperm swimming as oscillatory active
-            Brownian motion and use deep learning to track sperm cells and quantify their motility
-            at high resolution.
-          </p>
-          <ul>
-            <li>Two-dimensional Brownian motion with dependent components: turning angle analysis, <em>Chaos</em> 35, 023166 (2025)</li>
-            <li>Turning angle analysis reveals hidden anisotropies in intracellular transport, <em>Sci. Rep.</em> (2026)</li>
-            <li>Oscillatory active Brownian motion: a minimal model for sperm dynamics, <em>New J. Phys.</em> 28, 103301 (2026)</li>
-            <li>Automated sperm tracking using deep learning for high-resolution analysis of motility, <em>Reproduction</em> 172 (2026)</li>
-          </ul>
-        </div>
-      </article>
-
-    </div>
-  </main>
-
-  <footer>
-    <p>Last updated December 2026.</p>
-  </footer>
-
-  <script>
-    (function () {
-      var grid = document.querySelector('.rl-grid');
-      var tiles = Array.prototype.slice.call(grid.querySelectorAll('.rl'));
-      var back = document.querySelector('.rl-back');
-
-      // Hide the details only when JS runs, so the page still works without JS
-      tiles.forEach(function (t) { t.querySelector('.rl-body').hidden = true; });
-
-      function openTile(tile) {
-        grid.classList.add('is-open');
-        tiles.forEach(function (t) {
-          var on = t === tile;
-          t.hidden = !on;
-          t.classList.toggle('active', on);
-          t.querySelector('.rl-body').hidden = !on;
-          t.querySelector('.rl-head').setAttribute('aria-expanded', on);
-        });
-        back.hidden = false;
-        history.replaceState(null, '', '#' + tile.id);
-        back.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      function closeAll() {
-        grid.classList.remove('is-open');
-        tiles.forEach(function (t) {
-          t.hidden = false;
-          t.classList.remove('active');
-          t.querySelector('.rl-body').hidden = true;
-          t.querySelector('.rl-head').setAttribute('aria-expanded', 'false');
-        });
-        back.hidden = true;
-        history.replaceState(null, '', location.pathname);
-      }
-
-      tiles.forEach(function (t) {
-        t.querySelector('.rl-head').addEventListener('click', function () {
-          t.classList.contains('active') ? closeAll() : openTile(t);
-        });
-      });
-      back.addEventListener('click', closeAll);
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && grid.classList.contains('is-open')) closeAll();
-      });
-
-      // Open a line directly from a link like research.html#fbm
-      var target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target && tiles.indexOf(target) !== -1) openTile(target);
-    })();
-  </script>
-
-</body>
-</html>
+        <!-- 04 -->
+        <article class="rl" id="biophysics">
+          <button class="rl-head" type="button" aria-expanded="false">
+            <span>
+              <span class="rl-num">04</span>
+              <span class="rl-title">Trajectory analysis and biophysics</span>
+              <span class="rl-keywords">Single-particle tracking · intracellular transport · active matter · sperm motility · deep learning</span>
+            </span>
+            <span class="rl-more">Read more &rarr;</span>
+          </button>
+          <div class="rl-body">
+            <p>I apply these theoretical tools to living systems. Turning angle analysis of two-dimensional trajectories lets us detect dependencies and hidden anisotropies in intracellular transport. In collaboration with experimental groups, I model sperm swimming as oscillatory active Brownian motion and use deep learning to track sperm cells and quantify their motility at high resolution.</p>
+            <h3>Key publications</h3>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-title">Turning angle analysis reveals hidden anisotropies in intracellular transport</div>
+                <div class="pub-authors">M. Balcerek, <span class="me">A. Pacheco-Pozo</span>, A. Wyłomańska, K. and D. Krapf</div>
+                <div class="pub-venue"><em>Scientific Reports</em> (2026)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1038/s41598-026-81198-2">DOI (Open Access)</a><a href="https://doi.org/10.48550/arXiv.2608.07975">arXiv</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Oscillatory Active Brownian Motion: A Minimal Model for Sperm Dynamics</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span>, A. Matamoros Volante, P. Ameijeiras, M. G. Buffone, and D. Krapf</div>
+                <div class="pub-venue"><em>New Journal of Physics</em> 28, 103301 (2026)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1088/1367-2630/aea700">DOI (Open Access)</a><a href="https://arxiv.org/abs/2607.12158">arXiv</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Automated Sperm Tracking Using Deep Learning for High-Resolution Analysis of Motility</div>
+                <div class="pub-authors">P. Ameijeiras, E. Kaplan, <span class="me">A. Pacheco-Pozo</span>, A. Matamoros Volante, A. Rajesh, C. Curcio, A. Mellizo Kroll, H. O. Hernández, A. Rebagliati Cid, P. S. Cuasnicu, A. Romarowski, D. Krapf, M. G. Buffone, and D. Krapf</div>
+                <div class="pub-venue"><em>Reproduction</em> 172(4), xaag114 (2026)</div>
+                <div
