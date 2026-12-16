@@ -169,4 +169,81 @@
                 <div class="pub-title">Automated Sperm Tracking Using Deep Learning for High-Resolution Analysis of Motility</div>
                 <div class="pub-authors">P. Ameijeiras, E. Kaplan, <span class="me">A. Pacheco-Pozo</span>, A. Matamoros Volante, A. Rajesh, C. Curcio, A. Mellizo Kroll, H. O. Hernández, A. Rebagliati Cid, P. S. Cuasnicu, A. Romarowski, D. Krapf, M. G. Buffone, and D. Krapf</div>
                 <div class="pub-venue"><em>Reproduction</em> 172(4), xaag114 (2026)</div>
-                <div
+                <div class="pub-meta"><a href="https://doi.org/10.1093/reprod/xaag114">DOI (Open Access)</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Two-dimensional Brownian motion with dependent components: turning angle analysis</div>
+                <div class="pub-authors">M. Balcerek, <span class="me">A. Pacheco-Pozo</span>, A. Wyłomańska, K. Burnecki, and D. Krapf</div>
+                <div class="pub-venue"><em>Chaos</em> 35(2), 023166 (2025)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1063/5.0227369">DOI</a><a href="https://arxiv.org/abs/2407.06374">arXiv</a></div>
+              </li>
+              <li class="pub">
+                <div class="pub-title">Effectively detecting anomalous diffusion via deep learning</div>
+                <div class="pub-authors"><span class="me">A. Pacheco-Pozo</span> and D. Krapf</div>
+                <div class="pub-venue"><em>Nature Computational Science</em> 4, 731-732 (2024)</div>
+                <div class="pub-meta"><a href="https://doi.org/10.1038/s43588-024-00705-5">DOI</a><span class="tag">News &amp; Views</span></div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <footer>Last updated December 2026</footer>
+  </main>
+
+  <script>
+    (function () {
+      var wrap = document.querySelector('.rl-wrap');
+      var grid = wrap.querySelector('.rl-grid');
+      var back = wrap.querySelector('.rl-back');
+      var tiles = Array.prototype.slice.call(grid.querySelectorAll('.rl'));
+
+      // Details are hidden only when JS runs, so without JS everything stays visible
+      tiles.forEach(function (t) { t.querySelector('.rl-body').hidden = true; });
+
+      function openTile(tile, scroll) {
+        grid.classList.add('is-open');
+        tiles.forEach(function (t) {
+          var on = t === tile;
+          t.hidden = !on;
+          t.classList.toggle('active', on);
+          t.querySelector('.rl-body').hidden = !on;
+          t.querySelector('.rl-head').setAttribute('aria-expanded', on);
+        });
+        back.hidden = false;
+        history.replaceState(null, '', '#' + tile.id);
+        if (scroll) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeAll() {
+        grid.classList.remove('is-open');
+        tiles.forEach(function (t) {
+          t.hidden = false;
+          t.classList.remove('active');
+          t.querySelector('.rl-body').hidden = true;
+          t.querySelector('.rl-head').setAttribute('aria-expanded', 'false');
+        });
+        back.hidden = true;
+        history.replaceState(null, '', location.pathname);
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      tiles.forEach(function (t) {
+        t.querySelector('.rl-head').addEventListener('click', function () {
+          t.classList.contains('active') ? closeAll() : openTile(t, true);
+        });
+      });
+      back.addEventListener('click', closeAll);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && grid.classList.contains('is-open')) closeAll();
+      });
+
+      // Direct links like research.html#fbm open that line
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && tiles.indexOf(target) !== -1) openTile(target, false);
+    })();
+  </script>
+</body>
+</html>
